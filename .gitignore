@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.log
+
+# Secrets: never commit
+.env*
+!.env.example
+
+# Saved content and visitor messages (private)
+data/
+
+.claude/

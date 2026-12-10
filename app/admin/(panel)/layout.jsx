@@ -1,0 +1,27 @@
+import AdminNav from "@/components/admin/AdminNav";
+import { logout } from "@/app/admin/actions";
+import { requireAdmin } from "@/lib/auth";
+import { getContent } from "@/lib/store";
+
+export default async function PanelLayout({ children }) {
+  await requireAdmin();
+  const { settings } = await getContent();
+  return (
+    <div className="admin">
+      <aside className="a-side">
+        <div className="a-brand">
+          {settings.brandName}
+          <small>Admin Panel</small>
+        </div>
+        <AdminNav />
+        <div className="a-side-foot">
+          <a href="/" target="_blank">Website dekhein ↗</a>
+          <form action={logout}>
+            <button>Logout</button>
+          </form>
+        </div>
+      </aside>
+      <main className="a-main">{children}</main>
+    </div>
+  );
+}
