@@ -17,7 +17,8 @@ export default async function MessagesPage() {
             <strong>{m.name}</strong> · <a href={`mailto:${m.email}`}>{m.email}</a>
           </p>
           <p className="a-help" style={{ marginBottom: 8 }}>
-            {new Date(m.date).toLocaleString("en-GB")}
+            {/* The server runs on UTC, so name the timezone. */}
+            {new Date(m.date).toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}
             {m.service ? ` · ${m.service}` : ""}
           </p>
           <p>{m.message}</p>
