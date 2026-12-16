@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import LoginForm from "@/components/admin/LoginForm";
 import { adminConfigured, isAdmin } from "@/lib/auth";
@@ -15,6 +16,9 @@ export default async function LoginPage() {
             Admin password abhi set nahi hai. Terminal mein <code>npm run setup</code> chalayein, phir website dobara start karein.
           </p>
         )}
+        <p className="a-back">
+          <Link href="/">← Website Home</Link>
+        </p>
       </div>
     </div>
   );

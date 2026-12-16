@@ -166,7 +166,7 @@ a.card:hover { transform: translateY(-3px); border-color: var(--soft); box-shado
 @media (max-width: 900px) {
   .menu-btn { display: block; }
   .header-cta-mobile { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 16px; font-size: 0.85rem; }
-  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 8px 20px 22px; border-bottom: 1px solid #ededf0; box-shadow: 0 24px 30px -24px rgba(0, 0, 0, 0.3); }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 72px); overflow-y: auto;flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 8px 20px 22px; border-bottom: 1px solid #ededf0; box-shadow: 0 24px 30px -24px rgba(0, 0, 0, 0.3); }
   .nav.open { display: flex; }
   .nav-link { padding: 13px 0; font-size: 1.05rem; border-bottom: 1px solid #f1f1f4; }
   .nav .btn { margin-top: 14px; }

@@ -1,7 +1,7 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import SmartLink from "./SmartLink";
 
 const LINKS = [
   ["/", "Home"],
@@ -17,28 +17,31 @@ export default function Header({ brandName }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  // Also close the menu when the page changes with the browser's back button.
+  useEffect(() => setOpen(false), [path]);
+
   return (
     <header className="header">
       <div className="wrap">
-        <Link href="/" className="logo" onClick={close}>
+        <SmartLink href="/" className="logo" onClick={close}>
           <span className="logo-mark" aria-hidden="true">A</span>
           {brandName}
-        </Link>
-        <Link href="/contact" className="btn btn-primary header-cta-mobile" onClick={close}>
+        </SmartLink>
+        <SmartLink href="/contact" className="btn btn-primary header-cta-mobile" onClick={close}>
           Contact
-        </Link>
+        </SmartLink>
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-nav">
           {open ? "Close" : "Menu"}
         </button>
         <nav id="site-nav" className={open ? "nav open" : "nav"}>
           {LINKS.map(([href, label]) => (
-            <Link key={href} href={href} className="nav-link" aria-current={path === href ? "page" : undefined} onClick={close}>
+            <SmartLink key={href} href={href} className="nav-link" aria-current={path === href ? "page" : undefined} onClick={close}>
               {label}
-            </Link>
+            </SmartLink>
           ))}
-          <Link href="/contact" className="btn btn-primary" onClick={close}>
+          <SmartLink href="/contact" className="btn btn-primary" onClick={close}>
             Free Consultation
-          </Link>
+          </SmartLink>
         </nav>
       </div>
     </header>

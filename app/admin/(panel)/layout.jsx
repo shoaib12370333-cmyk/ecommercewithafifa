@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AdminNav from "@/components/admin/AdminNav";
 import { logout } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/auth";
@@ -15,7 +16,7 @@ export default async function PanelLayout({ children }) {
         </div>
         <AdminNav />
         <div className="a-side-foot">
-          <a href="/" target="_blank">Website dekhein ↗</a>
+          <Link href="/">← Website Home</Link>
           <form action={logout}>
             <button>Logout</button>
           </form>
