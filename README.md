@@ -41,14 +41,26 @@ npm run dev
 
 ## Data kahan save hota hai
 
-Aapke computer ya normal server par `data/` folder mein. Is folder ka backup rakhein. Ye git mein nahi jata, kyunke is mein visitors ke messages hote hain.
+Agar `UPSTASH_REDIS_REST_URL` aur `UPSTASH_REDIS_REST_TOKEN` set hon to Upstash database mein, warna `data/` folder mein. `data/` git mein nahi jata, kyunke is mein visitors ke messages hote hain.
 
-## Online karna (Vercel)
+## Online karna (Render)
 
-1. Code GitHub par daalein, phir Vercel mein "Add New Project" se us repo ko import karein.
-2. Vercel project mein **Storage** se **Upstash Redis** database connect karein. Is se `KV_REST_API_URL` aur `KV_REST_API_TOKEN` khud set ho jate hain. Is ke baghair admin panel se save nahi hoga.
-3. **Settings → Environment Variables** mein `ADMIN_PASSWORD` aur `SESSION_SECRET` daalein (apna naya, mazboot password).
-4. Apna domain ho to `SITE_URL` mein poora address likhein.
-5. Dobara deploy karein.
+**1. Free database (Upstash)**
+
+[console.upstash.com](https://console.upstash.com) par account bana kar **Redis** database banayein (Free plan). Database ke page par **REST** wale hisse se ye do cheezein copy karein: `UPSTASH_REDIS_REST_URL` aur `UPSTASH_REDIS_REST_TOKEN`.
+
+**2. Website (Render)**
+
+1. [dashboard.render.com](https://dashboard.render.com) par GitHub se sign in karein.
+2. **New → Blueprint** dabayein aur `ecommercewithafifa` repo chunein.
+3. Render teen values poochega: `ADMIN_PASSWORD` (apna mazboot password, 12+ characters), aur Upstash wali do values.
+4. **Deploy Blueprint** (ya **Apply**) dabayein.
+
+Is ke baad GitHub par har push se website khud update hogi.
+
+**Free plan ki baatein**
+
+- 15 minute tak koi na aaye to site so jati hai. Agla visitor taqreeban 1 minute intezar karta hai. Paid plan mein ye nahi hota.
+- Database ke baghair admin panel ki changes restart par mit jati hain, is liye step 1 zaroori hai.
 
 Aapke computer par `data/` mein ki hui changes online site par khud nahi jatin. Online admin panel mein dobara likhni hongi.

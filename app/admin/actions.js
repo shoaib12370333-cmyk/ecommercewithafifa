@@ -11,15 +11,19 @@ import { normalizeHex } from "@/lib/theme";
 import { isWebUrl, slugify } from "@/lib/utils";
 
 const failures = new Map();
+// All wrong passwords of the last 10 minutes. A visitor can fake their address, not this.
+let recentFailures = [];
 
 export async function login(_previous, formData) {
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
   const record = failures.get(ip) || { count: 0, blockedUntil: 0 };
-  if (record.blockedUntil > Date.now()) {
-    return { error: "Bohat zyada ghalat koshishein. 5 minute baad try karein." };
+  recentFailures = recentFailures.filter((time) => Date.now() - time < 10 * 60 * 1000);
+  if (record.blockedUntil > Date.now() || recentFailures.length >= 30) {
+    return { error: "Bohat zyada ghalat koshishein. Kuch minute baad try karein." };
   }
 
   if (!checkPassword(String(formData.get("password") || ""))) {
+    recentFailures.push(Date.now());
     record.count += 1;
     if (record.count >= 5) Object.assign(record, { count: 0, blockedUntil: Date.now() + 5 * 60 * 1000 });
     failures.set(ip, record);
@@ -41,7 +45,7 @@ async function apply(task, message = "Save ho gaya ✓") {
     await task();
   } catch (error) {
     console.error(error);
-    return { error: "Save nahi hua. Vercel par ho to database connect karna zaroori hai (README dekhein)." };
+    return { error: "Save nahi hua. Database ki settings check karein (README dekhein)." };
   }
   revalidatePath("/", "layout");
   return { ok: message };

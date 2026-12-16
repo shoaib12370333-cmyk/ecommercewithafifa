@@ -1,7 +1,7 @@
 import AdminNav from "@/components/admin/AdminNav";
 import { logout } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/auth";
-import { getContent } from "@/lib/store";
+import { getContent, storageIsTemporary } from "@/lib/store";
 
 export default async function PanelLayout({ children }) {
   await requireAdmin();
@@ -21,7 +21,14 @@ export default async function PanelLayout({ children }) {
           </form>
         </div>
       </aside>
-      <main className="a-main">{children}</main>
+      <main className="a-main">
+        {storageIsTemporary() && (
+          <p className="a-warning" role="alert">
+            Database connected nahi hai. Jo bhi save karenge wo website restart hone par mit jayega. README mein Render wala hissa dekhein.
+          </p>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

@@ -1,0 +1,23 @@
+# Render "Blueprint": Render reads this file and creates the website service.
+services:
+  - type: web
+    name: ecommercewithafifa
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Render asks for these values when the Blueprint is first created.
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      # Render makes this random value by itself.
+      - key: SESSION_SECRET
+        generateValue: true
