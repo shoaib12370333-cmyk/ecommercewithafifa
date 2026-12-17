@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 
 // Next.js does nothing when you click a link to the page you are already on.
 // In that case this scrolls to the top of the page, or to the #section.
-export default function SmartLink({ href, onClick, ...props }) {
+// prefetch: the whole page is loaded in the background, so a click shows it at once.
+export default function SmartLink({ href, onClick, prefetch = true, ...props }) {
   const path = usePathname();
 
   const handleClick = (event) => {
@@ -20,5 +21,5 @@ export default function SmartLink({ href, onClick, ...props }) {
     else window.scrollTo({ top: 0 });
   };
 
-  return <Link href={href} onClick={handleClick} {...props} />;
+  return <Link href={href} prefetch={prefetch} onClick={handleClick} {...props} />;
 }
